@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { RACE_LORE, LORE_RACES } from "../data/lore.js";
 import { useLang } from "../context/LangContext.jsx";
+import RaceEmblem, { RACE_WIKI } from "../components/RaceEmblem.jsx";
 
 export default function PeuplesPage() {
   const { t, lang } = useLang();
@@ -24,7 +25,7 @@ export default function PeuplesPage() {
             onClick={() => setActive(id)}
             aria-pressed={active === id}
           >
-            <span className="people-glyph">{RACE_LORE[id].glyph}</span>
+            <span className="people-glyph"><RaceEmblem race={id} size={22} /></span>
             {raceName(id)}
           </button>
         ))}
@@ -32,10 +33,15 @@ export default function PeuplesPage() {
 
       <article className="people-card" style={{ "--accent": r.color }}>
         <div className="people-header">
-          <span className="people-big-glyph">{r.glyph}</span>
+          <RaceEmblem race={active} size={92} />
           <div>
             <h2 className="people-name">{raceName(active)}</h2>
             <p className="people-tagline">{r.tagline[lang] || r.tagline.fr} · {r.home}</p>
+            {RACE_WIKI[active] && (
+              <a className="people-wiki" href={RACE_WIKI[active]} target="_blank" rel="noopener noreferrer">
+                {lang === "en" ? "See the official emblem on the wiki ↗" : "Voir l'emblème officiel sur le wiki ↗"}
+              </a>
+            )}
           </div>
         </div>
 

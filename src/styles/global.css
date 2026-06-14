@@ -861,3 +861,14 @@ select { font-family: var(--font-body); }
 .sh-lang:hover { border-color: var(--gold); color: var(--gold-bright); }
 
 .guild-lang-note { color: var(--gold); font-size: 12.5px; font-style: italic; margin-top: 6px; }
+
+/* ════════════════ EMBLÈMES RACIAUX (SVG) ════════════════ */
+.race-emblem { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.race-emblem svg { width: 100%; height: 100%; display: block;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent, var(--gold)) 45%, transparent)); }
+.people-glyph .race-emblem svg { filter: none; }
+.people-wiki {
+  display: inline-block; margin-top: 8px; color: var(--gold); font-size: 12.5px;
+  text-decoration: none; border-bottom: 1px solid transparent; transition: all 0.16s;
+}
+.people-wiki:hover { color: var(--gold-bright); border-bottom-color: var(--gold-bright); }

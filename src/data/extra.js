@@ -1,0 +1,60 @@
+/* Contenu encyclopédique additionnel, bilingue : professions, glossaire, anecdotes.
+   Champs de texte : { fr, en }. */
+
+export const PROFESSIONS = [
+  { id: "Guerrier", idEn: "Warrior", glyph: "⚔", tint: "#d4a04a",
+    role: { fr: "Mêlée robuste", en: "Sturdy melee" },
+    desc: { fr: "Maître des armes et de l'endurance, le guerrier encaisse et frappe fort. Il manie bannières et cris de guerre pour galvaniser ses alliés.", en: "A master of weapons and stamina, the warrior takes hits and strikes hard, wielding banners and war shouts to rally allies." } },
+  { id: "Gardien", idEn: "Guardian", glyph: "✦", tint: "#5fa0c0",
+    role: { fr: "Soutien défensif", en: "Defensive support" },
+    desc: { fr: "Champion de la vertu, le gardien protège par des sceaux, des murs de feu spirituel et des aegis. Forte synergie de groupe.", en: "A champion of virtue, the guardian protects through symbols, walls of spirit fire and aegis. Strong group synergy." } },
+  { id: "Revenant", idEn: "Revenant", glyph: "◈", tint: "#7d5bc0",
+    role: { fr: "Hybride légendaire", en: "Legendary hybrid" },
+    desc: { fr: "Canalise les légendes de la Brume — Shiro, Mallyx, Jalis — pour alterner entre dégâts, soutien et contrôle.", en: "Channels legends of the Mists — Shiro, Mallyx, Jalis — to swap between damage, support and control." } },
+  { id: "Rôdeur", idEn: "Ranger", glyph: "❧", tint: "#6fae54",
+    role: { fr: "Distance & familier", en: "Ranged & pet" },
+    desc: { fr: "Lié à un animal compagnon, le rôdeur frappe à distance à l'arc et commande la nature. Le druide en est la spécialisation de soin.", en: "Bonded to an animal companion, the ranger strikes from afar with the bow and commands nature. The druid is its healing specialization." } },
+  { id: "Ingénieur", idEn: "Engineer", glyph: "⚙", tint: "#c98a3a",
+    role: { fr: "Polyvalent technologique", en: "Tech versatility" },
+    desc: { fr: "Tourelles, bombes, kits et élixirs : l'ingénieur asura ou charr improvise des solutions explosives à tout problème.", en: "Turrets, bombs, kits and elixirs: the asura or charr engineer improvises explosive solutions to any problem." } },
+  { id: "Voleur", idEn: "Thief", glyph: "⚖", tint: "#9a8aa0",
+    role: { fr: "Furtivité & burst", en: "Stealth & burst" },
+    desc: { fr: "Initiative, attaques dans le dos et dissimulation. Le voleur surgit, frappe et disparaît avant la riposte.", en: "Initiative, backstabs and stealth. The thief strikes from nowhere and vanishes before the counter." } },
+  { id: "Élémentaliste", idEn: "Elementalist", glyph: "❄", tint: "#d05a4a",
+    role: { fr: "Dégâts élémentaires", en: "Elemental damage" },
+    desc: { fr: "Jongle entre feu, eau, air et terre. Fragile mais d'une puissance dévastatrice qui récompense la maîtrise des affinités.", en: "Juggles fire, water, air and earth. Fragile but devastating, rewarding mastery of attunements." } },
+  { id: "Envoûteur", idEn: "Mesmer", glyph: "◊", tint: "#c05a9a",
+    role: { fr: "Illusions & contrôle", en: "Illusions & control" },
+    desc: { fr: "Crée des clones et des fantasmes, brouille l'esprit de l'ennemi et plie le temps. Le maître de la tromperie.", en: "Spawns clones and phantasms, scrambles the enemy's mind and bends time. The master of deception." } },
+  { id: "Nécromant", idEn: "Necromancer", glyph: "☠", tint: "#6f8e50",
+    role: { fr: "Attrition & invocations", en: "Attrition & minions" },
+    desc: { fr: "Puise dans la mort : marques, serviteurs morts-vivants et linceul de chair. Survit là où d'autres tombent.", en: "Draws on death: marks, undead minions and death shroud. Survives where others fall." } },
+];
+
+export const GLOSSARY = [
+  { term: "Warband", def: { fr: "Unité de combat charr qui remplace la famille de sang. Ses membres partagent le nom de warband comme nom de famille.", en: "A charr combat unit that replaces blood family. Its members share the warband name as a surname." } },
+  { term: "Primus", def: { fr: "Membre fondateur ou meneur d'une warband ; souvent le tribun qui la commande.", en: "Founding member or leader of a warband; often the tribune who commands it." } },
+  { term: "Légion / Legion", def: { fr: "Grande structure militaire charr. Les quatre Hautes Légions sont Fer, Sang, Cendres et Flammes.", en: "A major charr military structure. The four High Legions are Iron, Blood, Ash and Flame." } },
+  { term: "Krewe", def: { fr: "Équipe de recherche asura, dirigée par un chef de krewe. L'équivalent d'un laboratoire ou d'une guilde scientifique.", en: "An asura research team, led by a krewe chief. The equivalent of a lab or scientific guild." } },
+  { term: "Cycle / Cycle of awakening", def: { fr: "Moment de la journée où un sylvari s'éveille de l'Arbre Pâle (Aube, Midi, Crépuscule, Nuit), influençant son tempérament.", en: "The time of day a sylvari awakens from the Pale Tree (Dawn, Noon, Dusk, Night), shaping its temperament." } },
+  { term: "Le Rêve / The Dream", def: { fr: "Le Rêve des Rêves : conscience collective onirique partagée par tous les sylvari avant et après leur éveil.", en: "The Dream of Dreams: a collective dreaming consciousness shared by all sylvari before and after awakening." } },
+  { term: "Patronyme / Patronymic", def: { fr: "Nom norn dérivé d'un parent : suffixe -sson (fils de) ou -sdottir (fille de). Non héréditaire.", en: "A norn name derived from a parent: suffix -sson (son of) or -sdottir (daughter of). Not hereditary." } },
+  { term: "Alchimie Éternelle / Eternal Alchemy", def: { fr: "Vision asura du monde : tout l'univers serait une immense machine interconnectée que la science peut comprendre.", en: "The asura worldview: the entire universe is one vast interconnected machine that science can comprehend." } },
+  { term: "La Brume / The Mists", def: { fr: "Substance interdimensionnelle reliant tous les mondes ; source du pouvoir des revenants et des champs de bataille du MvM.", en: "The interdimensional substance linking all worlds; source of revenant power and the WvW battlegrounds." } },
+  { term: "Tribun / Tribune", def: { fr: "Officier charr de haut rang commandant plusieurs warbands au sein d'une légion.", en: "A high-ranking charr officer commanding several warbands within a legion." } },
+];
+
+export const LORE_FACTS = [
+  { fr: "Les charrs ont conçu les premiers fusils et machines à vapeur de Tyrie ; leur ingénierie a renversé le cours de bien des guerres.", en: "The charr built Tyria's first firearms and steam engines; their engineering turned the tide of many wars." },
+  { fr: "Rytlock Brimstone a brandi Sohothin, l'épée enflammée du prince Rurik, des siècles après la mort de ce dernier.", en: "Rytlock Brimstone wielded Sohothin, Prince Rurik's flaming sword, centuries after the prince's death." },
+  { fr: "Les sylvaris ne dorment pas comme les autres races : ils communient avec le Rêve pour se reposer.", en: "Sylvari do not sleep like other races: they commune with the Dream to rest." },
+  { fr: "Le nom asura « Snaff » a donné son nom au Prix Snaff, récompensant les avancées au service du bien commun.", en: "The asura name \u201cSnaff\u201d lent itself to the Snaff Prize, rewarding advances for the common good." },
+  { fr: "Les norns peuvent prendre une forme animale liée aux Esprits de la Nature : Ours, Loup, Corbeau ou Léopard des Neiges.", en: "Norn can take an animal form tied to the Spirits of the Wild: Bear, Wolf, Raven or Snow Leopard." },
+  { fr: "Divinité, la capitale humaine, fut bâtie par six dieux pour protéger les derniers réfugiés humains de Tyrie.", en: "Divinity's Reach, the human capital, was built by six gods to shelter Tyria's last human refugees." },
+  { fr: "Une warband charr est si soudée que trahir la sienne est, dans leur culture, le pire des crimes.", en: "A charr warband is so tight-knit that betraying yours is, in their culture, the worst of crimes." },
+  { fr: "Les asuras mesurent en moyenne un mètre, mais leurs golems et leurs portails ont remodelé la carte du monde.", en: "Asura average about a metre tall, yet their golems and portals reshaped the map of the world." },
+  { fr: "Caithe, la sylvari, fait partie des Veilleurs nés tout premiers de l'Arbre Pâle.", en: "Caithe the sylvari is one of the Firstborn, the very first born of the Pale Tree." },
+  { fr: "Les noms eloniens portent l'héritage de Palawa Joko, qui régna en tyran sur les morts pendant des siècles.", en: "Elonian names carry the legacy of Palawa Joko, who tyrannized the dead for centuries." },
+  { fr: "La Légion des Flammes vénérait jadis des chamanes manipulateurs ; les charrs s'en libérèrent en abandonnant leurs anciens dieux.", en: "The Flame Legion once revered manipulative shamans; the charr freed themselves by abandoning their old gods." },
+  { fr: "Le tag d'une guilde, entre crochets, peut compter de 2 à 4 lettres et s'affiche après le nom des membres.", en: "A guild tag, in brackets, can be 2 to 4 letters and appears after members' names." },
+];

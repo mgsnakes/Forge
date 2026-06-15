@@ -5,6 +5,7 @@ import { LangProvider } from "./context/LangContext.jsx";
 import { ChestProvider } from "./context/ChestContext.jsx";
 import { VisualProvider } from "./context/VisualContext.jsx";
 import { SoundProvider } from "./context/SoundContext.jsx";
+import { RosterProvider } from "./context/RosterContext.jsx";
 import App from "./App.jsx";
 import "./styles/theme.css";
 import "./styles/global.css";
@@ -15,9 +16,11 @@ createRoot(document.getElementById("root")).render(
       <ThemeProvider>
         <VisualProvider>
           <SoundProvider>
-            <ChestProvider>
-              <App />
-            </ChestProvider>
+            <RosterProvider>
+              <ChestProvider>
+                <App />
+              </ChestProvider>
+            </RosterProvider>
           </SoundProvider>
         </VisualProvider>
       </ThemeProvider>

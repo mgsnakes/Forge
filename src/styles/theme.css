@@ -1,72 +1,180 @@
 /* ════════════════════════════════════════════════════════════════════
-   THÈME — palette Guild Wars 2 : rouge profond, or, verts de Tyrie.
-   Deux jeux de variables : [data-theme="dark"] et [data-theme="light"].
+   DESIGN SYSTEM — « Atlas de Tyrie »
+   Métaphore : un codex de cartographe enluminé. Base parchemin (clair) par
+   défaut ; le sombre est la variante « grimoire de nuit ».
+   Magie = encre cyan/violet en filigrane, or à la feuille ponctuel.
    ════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
-  --font-deco: "Cinzel Decorative", "Cinzel", serif;
-  --font-body: "EB Garamond", Georgia, serif;
+  /* — Typographie — */
+  --font-display: "Cormorant Garamond", "Cormorant", Georgia, serif;  /* titres manuscrits */
+  --font-deco: "Cormorant SC", "Cormorant Garamond", serif;            /* petites capitales gravées */
+  --font-body: "Outfit", "Segoe UI", system-ui, sans-serif;            /* corps ultra lisible */
+  --font-read: "Spectral", Georgia, serif;                             /* lecture longue (lore) */
 
-  --radius: 4px;
-  --maxw: 820px;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* — Échelle (manuscrit : titres généreux, corps net) — */
+  --t-xs: 11.5px;
+  --t-sm: 13px;
+  --t-base: 15.5px;
+  --t-md: 17px;
+  --t-lg: 22px;
+  --t-xl: 30px;
+  --t-2xl: 40px;
+  --t-3xl: clamp(34px, 5.5vw, 58px);
+  --t-hero: clamp(46px, 8.5vw, 104px);
+
+  /* — Espacement (rythme de mise en page de livre, pas une suite x2) — */
+  --s-1: 4px;
+  --s-2: 9px;
+  --s-3: 14px;
+  --s-4: 22px;
+  --s-5: 32px;
+  --s-6: 46px;
+  --s-7: 66px;
+  --s-8: 96px;
+
+  /* — Rayons : papier découpé, presque droit — */
+  --radius: 2px;
+  --radius-lg: 4px;
+  --radius-pill: 999px;
+
+  /* — Largeur de la reliure (sidebar) — */
+  --rail-w: 248px;
+  --maxw-read: 760px;
+
+  /* — Durées & courbes (plume qui glisse) — */
+  --t-fast: 180ms;
+  --t-mid: 260ms;
+  --t-slow: 360ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-ink: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* — Encres magiques (constantes entre thèmes) — */
+  --ink-cyan: #2f9c9c;
+  --ink-cyan-bright: #36c2c2;
+  --ink-violet: #7b59b0;
+  --ink-violet-bright: #9a78d0;
 }
 
-[data-theme="dark"] {
-  --bg-base: #0c0908;
-  --bg-grad: radial-gradient(ellipse at 50% -25%, #341a12 0%, #1c100c 42%, #0c0908 100%);
-  --vignette: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,0,0.55) 100%);
-
-  --panel: rgba(30, 19, 14, 0.74);
-  --panel-solid: #1b110d;
-  --panel-hover: rgba(44, 28, 20, 0.85);
-  --line: #4a2f1e;
-  --line-soft: rgba(74, 47, 30, 0.5);
-
-  --ink: #f2e6d0;
-  --ink-soft: #d8c4a4;
-  --sub: #b89a78;
-  --faint: #8a715a;
-
-  --gold: #d8a64a;
-  --gold-bright: #f2cd72;
-  --gold-glow: rgba(216, 166, 74, 0.4);
-  --red: #b03622;
-  --red-deep: #7a2316;
-  --green: #6f9450;
-  --green-bright: #8fb56a;
-
-  --shadow-card: 0 8px 34px rgba(0, 0, 0, 0.5);
-  --shadow-btn: 0 4px 20px rgba(176, 54, 34, 0.45);
-  --seal-shadow: 0 0 0 rgba(0,0,0,0);
-}
-
+/* ════════════════ MODE CLAIR (défaut) — « Parchemin de jour » ════════════════ */
+:root,
 [data-theme="light"] {
-  --bg-base: #e8dabc;
-  --bg-grad: radial-gradient(ellipse at 50% -15%, #f7eed7 0%, #eddfc0 48%, #e0cfa8 100%);
-  --vignette: radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(120, 90, 50, 0.18) 100%);
+  /* Fond : parchemin chaud, légèrement inégal */
+  --bg-base: #efe6d2;
+  --bg-grad:
+    radial-gradient(ellipse 70% 50% at 12% 0%, rgba(123, 89, 176, 0.06), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 95% 12%, rgba(47, 156, 156, 0.06), transparent 60%),
+    linear-gradient(180deg, #f4ecdb 0%, #ece2cd 60%, #e6dcc4 100%);
+  --vignette: radial-gradient(ellipse at 50% 40%, transparent 62%, rgba(90, 70, 40, 0.1) 100%);
 
-  --panel: rgba(252, 247, 235, 0.85);
-  --panel-solid: #f8f1e1;
-  --panel-hover: rgba(255, 252, 244, 0.95);
-  --line: #c8aa7c;
-  --line-soft: rgba(200, 170, 124, 0.55);
+  /* Surfaces : fiches de papier */
+  --paper: #faf4e6;            /* carte/fiche posée sur le parchemin */
+  --paper-2: #fffaf0;          /* fiche surélevée */
+  --paper-edge: #d8c7a3;       /* tranche du papier */
+  --rail-bg: #e3d7bd;          /* la reliure, plus foncée que le fond */
+  --inset: #e8ddc6;            /* champ creusé dans le papier */
 
-  --ink: #2a1a0f;
-  --ink-soft: #4a3322;
-  --sub: #6e5740;
-  --faint: #8d7558;
+  /* Lignes & gravures */
+  --line: #cdbb96;
+  --line-strong: #b39e74;
+  --line-soft: rgba(179, 158, 116, 0.4);
+  --topo: rgba(120, 95, 55, 0.07);   /* lignes topographiques de fond */
 
-  --gold: #a9762a;
-  --gold-bright: #8a5d1c;
-  --gold-glow: rgba(169, 118, 42, 0.3);
-  --red: #9c2d1a;
-  --red-deep: #7a2316;
-  --green: #52713a;
-  --green-bright: #3f5a2a;
+  /* Encres */
+  --ink: #2c2114;              /* encre brune presque noire */
+  --ink-soft: #4a3a26;
+  --sub: #6e5a3e;
+  --faint: #93805f;
 
-  --shadow-card: 0 6px 22px rgba(120, 80, 40, 0.22);
-  --shadow-btn: 0 4px 14px rgba(156, 45, 26, 0.3);
-  --seal-shadow: 0 2px 8px rgba(120, 80, 40, 0.18);
+  /* Pigments d'enluminure */
+  --cinnabar: #b8412a;         /* rouge cinabre (titres, accents) */
+  --cinnabar-bright: #d4593f;
+  --cinnabar-deep: #8f2e1c;
+  --gold-leaf: #c69a3e;        /* or à la feuille (ponctuel) */
+  --gold-leaf-bright: #e0bb5e;
+  --verdigris: #3f7d6e;        /* vert-de-gris */
+  --amethyst: #6b4f96;
+
+  /* Ombres : papier posé, douces et chaudes */
+  --shadow-card: 0 1px 2px rgba(90,70,40,0.12), 0 10px 24px -12px rgba(90,70,40,0.3);
+  --shadow-raised: 0 2px 4px rgba(90,70,40,0.14), 0 22px 44px -18px rgba(90,70,40,0.4);
+  --shadow-btn: 0 4px 12px -4px rgba(184,65,42,0.4);
+  --shadow-inset: inset 0 2px 4px rgba(120,95,55,0.18);
+  --focus-ring: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--ink-cyan);
+
+  --paper-grain: 0.4;
+  color-scheme: light;
+}
+
+/* ════════════════ MODE SOMBRE — « Grimoire de nuit » ════════════════ */
+[data-theme="dark"] {
+  --bg-base: #14110d;
+  --bg-grad:
+    radial-gradient(ellipse 70% 50% at 12% 0%, rgba(122, 89, 176, 0.12), transparent 62%),
+    radial-gradient(ellipse 60% 45% at 95% 10%, rgba(47, 156, 156, 0.1), transparent 60%),
+    linear-gradient(180deg, #1b1610 0%, #14110d 60%, #100d0a 100%);
+  --vignette: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,0,0.5) 100%);
+
+  --paper: #221b14;
+  --paper-2: #2a2118;
+  --paper-edge: #3a2e20;
+  --rail-bg: #18130e;
+  --inset: #15110c;
+
+  --line: #463829;
+  --line-strong: #5e4a34;
+  --line-soft: rgba(70, 56, 41, 0.5);
+  --topo: rgba(200, 170, 110, 0.05);
+
+  --ink: #efe4d0;
+  --ink-soft: #d4c3a4;
+  --sub: #ab9576;
+  --faint: #7d6b52;
+
+  --cinnabar: #d4593f;
+  --cinnabar-bright: #e8745a;
+  --cinnabar-deep: #a23a26;
+  --gold-leaf: #d4ab55;
+  --gold-leaf-bright: #ecc873;
+  --verdigris: #5aa491;
+  --amethyst: #9a78d0;
+
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.5), 0 14px 30px -14px rgba(0,0,0,0.7);
+  --shadow-raised: 0 2px 6px rgba(0,0,0,0.55), 0 26px 50px -20px rgba(0,0,0,0.8);
+  --shadow-btn: 0 5px 16px -5px rgba(212,89,63,0.5);
+  --shadow-inset: inset 0 2px 5px rgba(0,0,0,0.5);
+  --focus-ring: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--ink-cyan-bright);
+
+  --paper-grain: 0.6;
+  color-scheme: dark;
+}
+
+/* ════════════════ ALIAS DE COMPATIBILITÉ ════════════════
+   Les composants historiques utilisent d'anciens noms de variables.
+   On les mappe sur la nouvelle palette « Atlas » pour éviter toute casse,
+   le temps que la nouvelle couche visuelle prenne le relais. */
+:root, [data-theme="light"], [data-theme="dark"] {
+  --panel: var(--paper);
+  --panel-2: var(--paper-2);
+  --panel-solid: var(--paper);
+  --panel-hover: var(--paper-2);
+  --panel-inset: var(--inset);
+  --emboss: transparent;
+  --engrave: var(--line-soft);
+  --gold: var(--gold-leaf);
+  --gold-bright: var(--gold-leaf-bright);
+  --gold-deep: var(--gold-leaf);
+  --gold-glow: color-mix(in srgb, var(--gold-leaf) 35%, transparent);
+  --bronze: var(--gold-leaf);
+  --bronze-deep: var(--cinnabar-deep);
+  --red: var(--cinnabar);
+  --red-bright: var(--cinnabar-bright);
+  --red-deep: var(--cinnabar-deep);
+  --green: var(--verdigris);
+  --green-bright: var(--verdigris);
+  --slate: var(--sub);
+  --rune-cyan: var(--ink-cyan);
+  --rune-violet: var(--ink-violet);
+  --maxw: 1180px;
+  --shadow-btn: var(--shadow-btn);
 }

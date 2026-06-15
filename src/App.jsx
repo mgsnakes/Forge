@@ -11,6 +11,13 @@ import GuildesPage from "./pages/GuildesPage.jsx";
 import PeuplesPage from "./pages/PeuplesPage.jsx";
 import ProfessionsPage from "./pages/ProfessionsPage.jsx";
 import GlossairePage from "./pages/GlossairePage.jsx";
+import QuizPage from "./pages/QuizPage.jsx";
+import ComparateurPage from "./pages/ComparateurPage.jsx";
+import RosterPage from "./pages/RosterPage.jsx";
+import TimelinePage from "./pages/TimelinePage.jsx";
+import RegionsPage from "./pages/RegionsPage.jsx";
+import DragonsPage from "./pages/DragonsPage.jsx";
+import PantheonPage from "./pages/PantheonPage.jsx";
 import CoffrePage from "./pages/CoffrePage.jsx";
 
 const PAGES = {
@@ -20,6 +27,13 @@ const PAGES = {
   peuples: PeuplesPage,
   professions: ProfessionsPage,
   glossaire: GlossairePage,
+  quiz: QuizPage,
+  comparateur: ComparateurPage,
+  roster: RosterPage,
+  timeline: TimelinePage,
+  regions: RegionsPage,
+  dragons: DragonsPage,
+  pantheon: PantheonPage,
   coffre: CoffrePage,
 };
 

@@ -105,6 +105,7 @@ export const STRINGS = {
   "forge.list": { fr: "Liste", en: "List" },
   "forge.grid": { fr: "Grille", en: "Grid" },
   "forge.invoke": { fr: "Invoquer", en: "Summon" },
+  "forge.forging": { fr: "Invocation…", en: "Summoning…" },
   "forge.hintSpace": { fr: "relance", en: "regenerate" },
   "forge.hintG": { fr: "change l'affichage", en: "toggle view" },
   "forge.history.show": { fr: "voir l'historique", en: "show history" },
@@ -174,6 +175,10 @@ export const STRINGS = {
   "coffre.copied": { fr: "Copié", en: "Copied" },
   "coffre.export": { fr: "Exporter .txt", en: "Export .txt" },
   "coffre.clear": { fr: "Vider", en: "Clear" },
+  "coffre.confirmTitle": { fr: "Vider le coffre ?", en: "Empty the vault?" },
+  "coffre.confirmBody": { fr: "Tous les noms gardés seront définitivement retirés du coffre. Cette action est irréversible.", en: "All kept names will be permanently removed from the vault. This action cannot be undone." },
+  "coffre.confirmYes": { fr: "Oui, tout vider", en: "Yes, clear all" },
+  "coffre.cancel": { fr: "Annuler", en: "Cancel" },
 
   // Footer
   "footer.tagline": { fr: "Un générateur de noms fidèle au lore de Guild Wars 2.", en: "A name generator faithful to the lore of Guild Wars 2." },
@@ -196,4 +201,73 @@ export const STRINGS = {
   // Divers
   "common.backTop": { fr: "Retour en haut", en: "Back to top" },
   "common.otherFact": { fr: "Autre anecdote", en: "Another fact" },
+
+  // Nav additions
+  "nav.tools": { fr: "Outils", en: "Tools" },
+  "nav.quiz": { fr: "Quel peuple es-tu ?", en: "Which people are you?" },
+  "nav.compare": { fr: "Comparateur de races", en: "Race comparator" },
+  "nav.roster": { fr: "Mes personnages", en: "My characters" },
+  "nav.timeline": { fr: "Chronologie de Tyrie", en: "Timeline of Tyria" },
+
+  // Quiz
+  "quiz.title": { fr: "Quel peuple de Tyrie es-tu ?", en: "Which people of Tyria are you?" },
+  "quiz.sub": { fr: "Cinq questions, et le lore décide. Pour le plaisir.", en: "Five questions, and the lore decides. Just for fun." },
+  "quiz.resultTitle": { fr: "Ton verdict", en: "Your verdict" },
+  "quiz.youAre": { fr: "Tu es", en: "You are" },
+  "quiz.retry": { fr: "Recommencer", en: "Try again" },
+
+  // Comparateur
+  "compare.title": { fr: "Comparateur de races", en: "Race comparator" },
+  "compare.sub": { fr: "Foyer, tempérament et identité des cinq peuples, côte à côte.", en: "Home, temperament and identity of the five peoples, side by side." },
+  "compare.home": { fr: "Foyer", en: "Home" },
+  "compare.trait": { fr: "Tempérament", en: "Temperament" },
+
+  // Roster
+  "roster.title": { fr: "Mes personnages", en: "My characters" },
+  "roster.sub": { fr: "Garde la trace de tes héros. Stocké sur ton navigateur, rien n'est envoyé en ligne.", en: "Keep track of your heroes. Stored in your browser, nothing is sent online." },
+  "roster.name": { fr: "Nom", en: "Name" },
+  "roster.namePh": { fr: "Nom du personnage", en: "Character name" },
+  "roster.prof": { fr: "Profession", en: "Profession" },
+  "roster.note": { fr: "Note", en: "Note" },
+  "roster.notePh": { fr: "Optionnel (serveur, build…)", en: "Optional (server, build…)" },
+  "roster.add": { fr: "Ajouter", en: "Add" },
+  "roster.remove": { fr: "Retirer", en: "Remove" },
+  "roster.empty": { fr: "Aucun personnage pour l'instant. Ajoute ton premier héros ci-dessus.", en: "No characters yet. Add your first hero above." },
+
+  // Timeline
+  "timeline.title": { fr: "Chronologie de Tyrie", en: "Timeline of Tyria" },
+  "timeline.sub": { fr: "Les grands jalons de l'histoire du monde, des dragons anciens à l'ère des héros.", en: "The great milestones of the world's history, from the Elder Dragons to the age of heroes." },
+  "timeline.note": { fr: "Repères de lore simplifiés et paraphrasés d'après le wiki de Guild Wars 2. AE = année de la marque exilique.", en: "Lore milestones simplified and paraphrased from the Guild Wars 2 wiki. AE = After the Exodus." },
+
+  // Breadcrumb additions
+  "bc.quiz": { fr: "Quiz", en: "Quiz" },
+  "bc.comparateur": { fr: "Comparateur", en: "Comparator" },
+  "bc.roster": { fr: "Mes personnages", en: "My characters" },
+  "bc.timeline": { fr: "Chronologie", en: "Timeline" },
+
+  // Nav additions (codex)
+  "nav.regions": { fr: "Régions & villes", en: "Regions & cities" },
+  "nav.dragons": { fr: "Dragons anciens", en: "Elder Dragons" },
+  "nav.pantheon": { fr: "Esprits & Dieux", en: "Spirits & Gods" },
+
+  // Régions
+  "regions.title": { fr: "Régions & villes de Tyrie", en: "Regions & cities of Tyria" },
+  "regions.sub": { fr: "Les grandes contrées du monde et leurs capitales, foyer de chaque peuple.", en: "The world's great lands and their capitals, home to each people." },
+  "regions.capital": { fr: "Capitale", en: "Capital" },
+
+  // Dragons
+  "dragons.title": { fr: "Les Dragons anciens", en: "The Elder Dragons" },
+  "dragons.sub": { fr: "Les forces primordiales qui régulent la magie de Tyrie — et la menacent en s'éveillant.", en: "The primordial forces that regulate Tyria's magic — and threaten it when they wake." },
+  "dragons.note": { fr: "Bestiaire paraphrasé d'après le wiki de Guild Wars 2. Les dragons et événements peuvent varier selon l'avancée du jeu.", en: "Bestiary paraphrased from the Guild Wars 2 wiki. Dragons and events may vary with game progression." },
+
+  // Panthéon
+  "pantheon.title": { fr: "Esprits & Dieux", en: "Spirits & Gods" },
+  "pantheon.sub": { fr: "Les Esprits de la Nature vénérés par les norns, et les Six Dieux humains.", en: "The Spirits of the Wild revered by the norn, and the human Six Gods." },
+  "pantheon.spirits": { fr: "Esprits de la Nature (Norns)", en: "Spirits of the Wild (Norn)" },
+  "pantheon.gods": { fr: "Les Six Dieux (Humains)", en: "The Six Gods (Humans)" },
+
+  // Breadcrumb codex
+  "bc.regions": { fr: "Régions", en: "Regions" },
+  "bc.dragons": { fr: "Dragons anciens", en: "Elder Dragons" },
+  "bc.pantheon": { fr: "Esprits & Dieux", en: "Spirits & Gods" },
 };

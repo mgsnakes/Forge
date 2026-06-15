@@ -21,7 +21,19 @@ const MENU = [
     items: [
       { key: "nav.overview", route: "peuples" },
       { key: "nav.professions", route: "professions" },
+      { key: "nav.regions", route: "regions" },
+      { key: "nav.dragons", route: "dragons" },
+      { key: "nav.pantheon", route: "pantheon" },
       { key: "nav.glossary", route: "glossaire" },
+    ],
+  },
+  {
+    id: "tools", labelKey: "nav.tools",
+    items: [
+      { key: "nav.quiz", route: "quiz" },
+      { key: "nav.compare", route: "comparateur" },
+      { key: "nav.timeline", route: "timeline" },
+      { key: "nav.roster", route: "roster" },
     ],
   },
   { id: "coffre", labelKey: "nav.coffre", items: [{ key: "nav.coffre", route: "coffre" }] },
@@ -84,7 +96,7 @@ export default function SiteHeader({ route, navigate }) {
           </button>
           <ThemeToggle compact />
           <button className="sh-cta" onClick={() => go("forge")}>{t("nav.invoke")}</button>
-          <button className="sh-burger" onClick={() => setMobile((v) => !v)} aria-label="Menu">☰</button>
+          <button className="sh-burger" onClick={() => setMobile((v) => !v)} aria-label="Menu" aria-expanded={mobile}>{mobile ? "✕" : "☰"}</button>
         </div>
       </div>
     </header>

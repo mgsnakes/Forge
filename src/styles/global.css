@@ -689,15 +689,25 @@ select { font-family: var(--font-body); }
   .sf-inner { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 720px) {
-  .sh-nav {
-    position: absolute; top: 64px; left: 0; right: 0; flex-direction: column;
-    align-items: stretch; background: var(--panel-solid); border-bottom: 1px solid var(--line);
-    padding: 8px; display: none;
+  /* Le backdrop-filter du header piège le position:fixed enfant ;
+     on le retire sur mobile pour que l'overlay couvre tout l'écran. */
+  .site-header { backdrop-filter: none; }
+  .site-header .sh-nav {
+    position: fixed; inset: 0;
+    flex-direction: column; align-items: stretch; justify-content: flex-start;
+    background-color: var(--panel-solid);
+    background-image: linear-gradient(180deg, var(--panel-solid), var(--bg-base));
+    padding: 84px var(--s-4) var(--s-4); gap: 4px;
+    display: none; z-index: 150; overflow-y: auto;
+    animation: veilIn var(--t-mid) var(--ease);
   }
-  .sh-nav.open { display: flex; }
-  .sh-link { padding: 14px; }
-  .sh-dropdown { position: static; box-shadow: none; border: none; padding-left: 16px; }
-  .sh-burger { display: block; }
+  .site-header .sh-nav.open { display: flex; }
+  .sh-item { width: 100%; }
+  .sh-link { padding: 16px 14px; font-size: var(--t-md); border-bottom: 1px solid var(--line-soft); width: 100%; justify-content: flex-start; }
+  .sh-link::after { display: none; }
+  .sh-dropdown { position: static; box-shadow: none; border: none; background: transparent; padding: 4px 0 10px 18px; animation: none; }
+  .sh-drop-link { padding: 12px 14px; }
+  .sh-burger { display: block; position: relative; z-index: 160; }
   .sh-cta { display: none; }
 }
 
@@ -872,3 +882,415 @@ select { font-family: var(--font-body); }
   text-decoration: none; border-bottom: 1px solid transparent; transition: all 0.16s;
 }
 .people-wiki:hover { color: var(--gold-bright); border-bottom-color: var(--gold-bright); }
+
+/* ════════════════ VAGUE OUTILS : quiz, comparateur, roster, timeline ════════════════ */
+
+/* Quiz */
+.quiz-progress { height: 6px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+.quiz-progress-bar { height: 100%; background: linear-gradient(90deg, var(--red), var(--gold)); transition: width 0.4s var(--ease); }
+.quiz-step { color: var(--faint); font-size: 12.5px; margin-bottom: 18px; font-family: var(--font-display); letter-spacing: 0.1em; }
+.quiz-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.quiz-q { font-family: var(--font-display); font-size: clamp(20px, 3vw, 26px); font-weight: 700; color: var(--ink); margin-bottom: 20px; }
+.quiz-options { display: grid; gap: 12px; }
+.quiz-option {
+  text-align: left; background: var(--panel-solid); color: var(--ink-soft);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
+  font-family: var(--font-body); font-size: 16px; cursor: pointer; transition: all 0.18s var(--ease);
+}
+.quiz-option:hover { border-color: var(--gold); color: var(--ink); transform: translateX(4px); }
+.quiz-result { text-align: center; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 30px; }
+.quiz-result .race-emblem { margin: 0 auto 10px; }
+.quiz-verdict { font-family: var(--font-display); font-size: clamp(22px, 4vw, 30px); color: var(--ink); margin-bottom: 14px; }
+.quiz-verdict strong { color: var(--accent); }
+.quiz-lore { color: var(--sub); font-size: 15px; line-height: 1.7; max-width: 60ch; margin: 0 auto 12px; }
+.quiz-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+
+/* Comparateur */
+.compare-table { display: grid; gap: 12px; }
+.compare-row {
+  display: grid; grid-template-columns: 180px 1fr 1.4fr; gap: 18px; align-items: center;
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: var(--radius); padding: 16px 18px;
+}
+.compare-race { display: flex; align-items: center; gap: 12px; }
+.compare-race-name { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); }
+.compare-cell { display: flex; flex-direction: column; gap: 3px; }
+.compare-label { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.compare-value { color: var(--sub); font-size: 14.5px; line-height: 1.5; }
+@media (max-width: 720px) { .compare-row { grid-template-columns: 1fr; gap: 10px; } }
+
+/* Roster */
+.roster-form { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 20px; }
+.roster-note-field { flex: 1 1 200px; }
+.roster-input {
+  background: var(--panel-solid); color: var(--ink); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 9px 11px; font-family: var(--font-body); font-size: 15px; width: 100%;
+}
+.roster-input:focus { outline: none; border-color: var(--gold); }
+.roster-add { margin-left: auto; }
+.roster-list { list-style: none; display: grid; gap: 10px; }
+.roster-card {
+  display: flex; align-items: center; gap: 14px; background: var(--panel);
+  border: 1px solid var(--line); border-left: 3px solid var(--dot-color);
+  border-radius: var(--radius); padding: 12px 16px;
+}
+.roster-body { flex: 1; min-width: 0; }
+.roster-name { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); }
+.roster-meta { color: var(--sub); font-size: 13.5px; margin-top: 2px; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 8px; }
+.timeline::before { content: ""; position: absolute; left: 15px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.tl-item { display: flex; gap: 18px; padding-bottom: 22px; position: relative; }
+.tl-marker { flex-shrink: 0; width: 16px; display: flex; justify-content: center; padding-top: 4px; z-index: 1; }
+.tl-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg-base), 0 0 12px var(--accent); }
+.tl-content { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; flex: 1; }
+.tl-year { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.1em; color: var(--gold); }
+.tl-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); margin: 3px 0 6px; }
+.tl-desc { color: var(--sub); font-size: 14.5px; line-height: 1.65; }
+
+/* ════════════════ VAGUE 2 : codex (régions, dragons, panthéon) ════════════════ */
+.section-title {
+  font-family: var(--font-display); font-size: 13px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--line-soft);
+}
+.codex-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.codex-card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent); border-radius: var(--radius);
+  padding: 18px; transition: transform 0.2s var(--ease); height: 100%;
+}
+.codex-card:hover { transform: translateY(-3px); }
+.codex-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.codex-glyph { font-size: 26px; line-height: 1; }
+.codex-name { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+.codex-sub { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+.codex-desc { color: var(--sub); font-size: 14px; line-height: 1.6; }
+
+.dragon-card { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--panel)), var(--panel)); }
+.dragon-glyph { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 60%, transparent)); }
+
+/* Dieux */
+.gods-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.god-item {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 3px;
+}
+.god-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--gold-bright); }
+.god-domain { color: var(--sub); font-size: 13.5px; }
+
+/* ════════════════════════════════════════════════════════════════════
+   COUCHE VISUELLE « ATLAS DE TYRIE » — refonte complète.
+   Base parchemin, reliure à gauche, encre magique en filigrane.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* — Base — */
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+}
+.app {
+  min-height: 100vh;
+  background: var(--bg-grad);
+  background-attachment: fixed;
+  position: relative;
+}
+/* Lignes topographiques de cartographe, en filigrane sur tout le fond */
+.app::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    repeating-radial-gradient(circle at 18% 30%, transparent 0 38px, var(--topo) 38px 39px),
+    repeating-radial-gradient(circle at 82% 75%, transparent 0 46px, var(--topo) 46px 47px);
+  opacity: 0.9;
+}
+.app > * { position: relative; z-index: 1; }
+
+/* — Typographie de base — */
+.page-title, .hero-h1, .section-title, .dash-title, .quiz-q,
+.people-name, .codex-name, .prof-name, .tl-title, .wb-name,
+.modal-title, .compare-race-name, .roster-name, .god-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.page-sub, .codex-desc, .prof-desc, .tl-desc, .people-intro,
+.people-convention, .quiz-lore, .lore p, .gloss-item dd {
+  font-family: var(--font-read);
+  font-size: var(--t-md);
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+.field label, .codex-sub, .prof-role, .tl-year, .kicker, .hero-kicker,
+.sf-follow, .sf-col h4, .compare-label, .quiz-step {
+  font-family: var(--font-deco);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ════════════════ LAYOUT À RELIURE ════════════════ */
+/* La sidebar « tranche du livre » à gauche, contenu large à droite. */
+@media (min-width: 921px) {
+  .app { display: grid; grid-template-columns: var(--rail-w) 1fr; }
+  .app > .site-header { grid-column: 1; grid-row: 1 / span 3; }
+  .app > *:not(.site-header) { grid-column: 2; }
+}
+
+/* ════════════════ LA RELIURE (sidebar / header vertical) ════════════════ */
+@media (min-width: 921px) {
+  .site-header {
+    position: sticky; top: 0; height: 100vh;
+    background: var(--rail-bg);
+    border-right: 1px solid var(--line-strong);
+    border-bottom: none;
+    box-shadow: inset -10px 0 24px -16px rgba(0,0,0,0.3);
+  }
+  /* Filet d'encre doré qui court le long de la tranche */
+  .site-header::after {
+    content: ""; position: absolute; top: 0; bottom: 0; right: -1px; width: 2px;
+    background: linear-gradient(180deg, transparent, var(--gold-leaf) 18%, var(--cinnabar) 50%, var(--gold-leaf) 82%, transparent);
+    opacity: 0.4;
+  }
+  .sh-inner {
+    height: 100%; flex-direction: column; align-items: stretch;
+    padding: var(--s-5) var(--s-4); gap: var(--s-4);
+  }
+  .sh-logo { align-self: flex-start; margin-bottom: var(--s-2); }
+  .sh-nav {
+    flex-direction: column; align-items: stretch; gap: 2px; flex: 1;
+  }
+  .sh-item { width: 100%; }
+  .sh-link {
+    width: 100%; justify-content: flex-start; padding: 11px 12px;
+    font-family: var(--font-deco); font-size: var(--t-sm); letter-spacing: 0.1em;
+    color: var(--ink-soft); border-radius: var(--radius);
+    position: relative; transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  }
+  /* Trait d'encre qui se dessine à gauche au survol (plume) */
+  .sh-link::before {
+    content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 2px;
+    background: var(--cinnabar); transform: scaleY(0); transform-origin: top;
+    transition: transform var(--t-mid) var(--ease-ink);
+  }
+  .sh-link:hover { color: var(--ink); background: color-mix(in srgb, var(--paper) 50%, transparent); }
+  .sh-link:hover::before, .sh-link.active::before { transform: scaleY(1); }
+  .sh-link.active { color: var(--cinnabar); }
+  .sh-caret { margin-left: auto; }
+  /* Sous-menus : repliés en accordéon dans la reliure */
+  .sh-dropdown {
+    position: static; background: transparent; border: none; box-shadow: none;
+    padding: 2px 0 6px 18px; animation: none;
+  }
+  .sh-drop-link {
+    padding: 8px 12px; font-family: var(--font-body); font-size: var(--t-sm);
+    color: var(--sub); border-radius: var(--radius); border-left: 1px solid var(--line);
+  }
+  .sh-drop-link:hover { color: var(--cinnabar); background: color-mix(in srgb, var(--paper) 40%, transparent); padding-left: 16px; }
+  /* Actions (langue/son/thème) en bas de la reliure */
+  .sh-actions { flex-direction: row; flex-wrap: wrap; gap: var(--s-2); margin-top: auto; padding-top: var(--s-4); border-top: 1px solid var(--line-soft); }
+  .sh-cta { width: 100%; order: -1; margin-bottom: var(--s-2); }
+  .sh-burger { display: none; }
+}
+
+/* ════════════════ COMPOSANTS « ATLAS » ════════════════ */
+
+/* — BOUTONS — */
+/* Primaire : sceau de cire cinabre */
+.summon-btn, .btn-primary, .sh-cta {
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, var(--cinnabar-bright), var(--cinnabar) 60%, var(--cinnabar-deep));
+  color: #fbeee4; border: none; border-radius: var(--radius);
+  font-family: var(--font-deco); font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; box-shadow: var(--shadow-btn);
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-mid) var(--ease), filter var(--t-fast) var(--ease);
+}
+.summon-btn:hover, .btn-primary:hover, .sh-cta:hover {
+  transform: translateY(-1px); filter: brightness(1.05);
+  box-shadow: var(--shadow-btn), 0 0 0 1px var(--gold-leaf), 0 8px 22px -6px rgba(184,65,42,0.5);
+}
+.summon-btn:active, .btn-primary:active, .sh-cta:active { transform: translateY(0); }
+
+/* Secondaire : encre sur papier, soulignement qui se dessine */
+.btn-ghost, .view-toggle, .mini-btn, .ghost-btn {
+  position: relative; background: transparent; color: var(--ink-soft);
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  font-family: var(--font-deco); letter-spacing: 0.08em;
+  transition: all var(--t-fast) var(--ease);
+}
+.btn-ghost:hover, .view-toggle:hover, .mini-btn:hover, .ghost-btn:hover {
+  color: var(--cinnabar); border-color: var(--cinnabar);
+  background: color-mix(in srgb, var(--cinnabar) 6%, transparent);
+}
+
+/* Boutons icône : médaillon de papier */
+.icon-btn, .sh-icon-btn, .sh-lang {
+  background: var(--paper); border: 1px solid var(--line); color: var(--sub);
+  border-radius: var(--radius); box-shadow: var(--shadow-inset);
+  transition: all var(--t-fast) var(--ease);
+}
+.icon-btn:hover, .sh-icon-btn:hover, .sh-lang:hover {
+  color: var(--cinnabar); border-color: var(--cinnabar); box-shadow: none;
+}
+
+/* — CARTES : fiches d'herbier/bestiaire posées sur le parchemin — */
+.panel, .warband-card, .people-card, .quiz-card, .codex-card, .prof-card,
+.dash-card, .compare-row, .roster-card, .tl-content, .gloss-item,
+.god-item, .lore-fact, .results, .compare-card, .history, .quiz-result {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+/* Coin corné + numéro de folio sur les cartes encyclopédiques */
+.codex-card, .prof-card, .dash-card {
+  position: relative; transition: transform var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease);
+}
+.codex-card::after, .prof-card::after {
+  content: ""; position: absolute; top: 0; right: 0; width: 18px; height: 18px;
+  background: linear-gradient(225deg, var(--bg-base) 50%, transparent 50%);
+  border-left: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+}
+/* Légère inclinaison alternée (asymétrie maîtrisée) au repos, redressée au survol */
+.dash-card:nth-child(odd) { transform: rotate(-0.5deg); }
+.dash-card:nth-child(even) { transform: rotate(0.4deg); }
+.dash-card:hover { transform: rotate(0) translateY(-4px); box-shadow: var(--shadow-raised); }
+.codex-card:hover, .prof-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-raised); }
+
+/* — CHAMPS : creusés dans le papier — */
+select, .roster-input, input[type="text"] {
+  background: var(--inset); color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  box-shadow: var(--shadow-inset); font-family: var(--font-body);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+select:focus, .roster-input:focus, input:focus {
+  outline: none; border-color: var(--ink-cyan); box-shadow: var(--shadow-inset), var(--focus-ring);
+}
+.field label { color: var(--cinnabar-deep); font-size: var(--t-xs); }
+
+/* — Titres de page : initiale ornée + filet topographique — */
+.page-head { position: relative; padding-bottom: var(--s-3); margin-bottom: var(--s-5); }
+.page-title { font-size: var(--t-3xl); line-height: 1.05; }
+.page-head::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 14px, transparent 14px 22px);
+  opacity: 0.7;
+}
+.page-sub { max-width: var(--maxw-read); }
+
+/* — Accessibilité — */
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: none; box-shadow: var(--focus-ring);
+}
+
+/* — Empty states : page de garde vierge — */
+.empty {
+  border: 1px dashed var(--line-strong); border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--paper) 50%, transparent);
+  color: var(--sub); font-family: var(--font-read); font-style: italic;
+  padding: var(--s-6) var(--s-4); text-align: center;
+}
+
+/* — Scrollbar : marque-page — */
+* { scrollbar-width: thin; scrollbar-color: var(--gold-leaf) transparent; }
+*::-webkit-scrollbar { width: 12px; }
+*::-webkit-scrollbar-thumb { background: var(--gold-leaf); border-radius: var(--radius-pill); border: 3px solid var(--bg-base); }
+::selection { background: color-mix(in srgb, var(--ink-cyan) 30%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .dash-card:nth-child(odd), .dash-card:nth-child(even) { transform: none; }
+}
+
+/* ════════════════ RELIURE REPLIÉE — MOBILE/TABLETTE (≤920px) ════════════════ */
+@media (max-width: 920px) {
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--rail-bg); border-bottom: 1px solid var(--line-strong);
+    backdrop-filter: none;
+  }
+  .sh-inner { height: 60px; flex-direction: row; align-items: center; padding: 0 var(--s-4); }
+  .sh-burger { display: block; position: relative; z-index: 160; background: none; border: none; color: var(--ink); font-size: 22px; cursor: pointer; }
+  .sh-nav {
+    position: fixed; inset: 0; z-index: 150; display: none;
+    flex-direction: column; align-items: stretch; justify-content: flex-start;
+    background-color: var(--bg-base);
+    background-image: var(--bg-grad);
+    padding: 80px var(--s-4) var(--s-4); gap: 2px; overflow-y: auto;
+    animation: veilIn var(--t-mid) var(--ease);
+  }
+  .sh-nav.open { display: flex; }
+  .sh-item { width: 100%; }
+  .sh-link {
+    width: 100%; justify-content: flex-start; padding: 15px 14px;
+    font-family: var(--font-deco); font-size: var(--t-md); letter-spacing: 0.08em;
+    color: var(--ink); border-bottom: 1px solid var(--line-soft);
+  }
+  .sh-link.active { color: var(--cinnabar); }
+  .sh-dropdown { position: static; background: transparent; border: none; box-shadow: none; padding: 2px 0 8px 18px; animation: none; }
+  .sh-drop-link { padding: 11px 14px; color: var(--sub); }
+  .sh-cta { display: none; }
+}
+/* Neutralise tout backdrop-filter résiduel du header sur mobile */
+@media (max-width: 920px) {
+  .site-header { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}
+
+/* — Confort mobile — */
+@media (max-width: 760px) {
+  .shell, .page { padding-left: var(--s-4); padding-right: var(--s-4); }
+  .icon-btn { min-width: 40px; min-height: 40px; }
+  select, .roster-input, input[type="text"] { font-size: 16px; }
+  .genbar { flex-wrap: wrap; gap: var(--s-3); }
+  .genbar .summon-btn { width: 100%; }
+  .dash-card:nth-child(odd), .dash-card:nth-child(even) { transform: none; }
+  .roster-form { flex-direction: column; align-items: stretch; }
+  .roster-add { margin-left: 0; width: 100%; }
+}
+
+/* ════════════════ HERO « ATLAS » — carte enluminée claire ════════════════ */
+.hero-full {
+  min-height: 520px; border-bottom: 1px solid var(--line-strong);
+  background:
+    radial-gradient(ellipse 60% 50% at 78% 28%, color-mix(in srgb, var(--ink-cyan) 10%, transparent), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, color-mix(in srgb, var(--amethyst) 9%, transparent), transparent 60%),
+    var(--bg-grad);
+}
+/* Le paysage SVG devient un tracé d'encre pâle, en filigrane */
+.hero-bg { opacity: 0.22; mix-blend-mode: multiply; filter: sepia(0.3) saturate(0.7); }
+[data-theme="dark"] .hero-bg { opacity: 0.4; mix-blend-mode: screen; filter: none; }
+/* Voile clair, pas sombre : on éclaircit vers les bords pour la lisibilité */
+.hero-full .hero-overlay {
+  background:
+    linear-gradient(90deg, var(--bg-base) 0%, transparent 36%, transparent 70%, color-mix(in srgb, var(--bg-base) 60%, transparent) 100%),
+    linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--bg-base) 70%, transparent) 100%);
+}
+[data-theme="dark"] .hero-full .hero-overlay {
+  background:
+    radial-gradient(ellipse at 30% 50%, transparent 0%, rgba(10,8,6,0.5) 100%),
+    linear-gradient(180deg, transparent 40%, rgba(10,8,6,0.8) 100%);
+}
+.hero-kicker {
+  font-family: var(--font-deco); letter-spacing: 0.42em; color: var(--cinnabar);
+  font-size: var(--t-sm);
+}
+.hero-h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: var(--t-hero); line-height: 0.94; letter-spacing: 0;
+  text-transform: none; color: var(--ink); text-shadow: none;
+}
+/* Filet d'or à la feuille sous le H1 (ponctuel, artisanal) */
+.hero-h1::after {
+  content: ""; display: block; width: 120px; height: 3px; margin-top: var(--s-3);
+  background: linear-gradient(90deg, var(--gold-leaf), var(--cinnabar) 60%, transparent);
+}
+.hero-lead { font-family: var(--font-read); color: var(--ink-soft); }
+.hero-content { padding-left: max(var(--s-5), 4vw); }
+.hero-scroll { color: var(--cinnabar); }
+.visual-switch { color: var(--sub); }

@@ -7,6 +7,7 @@ import { useLang } from "../context/LangContext.jsx";
 import RaceSeals from "../components/RaceSeals.jsx";
 import NameCard from "../components/NameCard.jsx";
 import LoreFact from "../components/LoreFact.jsx";
+import { RuneSpinner } from "../components/Loading.jsx";
 import Divider from "../components/Divider.jsx";
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -62,6 +63,7 @@ export default function ForgePage() {
   const [showHistory, setShowHistory] = useState(false);
 
   const seenRef = useRef(new Set());
+  const [forging, setForging] = useState(false);
 
   const opts = () => ({
     race, sex, format, sound,
@@ -73,11 +75,16 @@ export default function ForgePage() {
     setHistory((h) => [...batch, ...h].slice(0, 120));
 
   const generate = () => {
-    const batch = generateBatch(opts(), count, noRepeat ? seenRef.current : null);
-    batch.forEach((n) => seenRef.current.add(n.full));
-    setResults(batch);
-    pushHistory(batch);
     play("forge");
+    setForging(true);
+    // brève animation d'invocation avant d'afficher (ressenti premium)
+    setTimeout(() => {
+      const batch = generateBatch(opts(), count, noRepeat ? seenRef.current : null);
+      batch.forEach((n) => seenRef.current.add(n.full));
+      setResults(batch);
+      pushHistory(batch);
+      setForging(false);
+    }, 340);
   };
 
   const regenOne = (id) => {
@@ -208,7 +215,9 @@ export default function ForgePage() {
         </div>
       )}
 
-      {results.length === 0 ? (
+      {forging ? (
+        <div className="forging-state"><RuneSpinner label={t("forge.forging")} /></div>
+      ) : results.length === 0 ? (
         <p className="empty">{t("forge.empty")}</p>
       ) : (
         <>

@@ -8,8 +8,8 @@ export function ThemeProvider({ children }) {
       const saved = localStorage.getItem("gw2-theme");
       if (saved) return saved;
     }
-    // Défaut volontairement sombre (ambiance braise de Tyrie).
-    return "dark";
+    // Défaut clair : parchemin de jour ; le sombre est la variante nuit.
+    return "light";
   });
 
   useEffect(() => {

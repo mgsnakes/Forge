@@ -2,11 +2,13 @@ import { useState } from "react";
 import { useChest } from "../context/ChestContext.jsx";
 import { RACE_COLOR } from "../data/races.js";
 import { useLang } from "../context/LangContext.jsx";
+import Modal from "../components/Modal.jsx";
 
 export default function CoffrePage() {
   const { saved, remove, clear } = useChest();
   const { t } = useLang();
   const [copied, setCopied] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
 
   const copyAll = () => {
     navigator.clipboard?.writeText(saved.map((x) => x.full).join("\n"));
@@ -39,7 +41,7 @@ export default function CoffrePage() {
             <div className="chest-actions">
               <button className="mini-btn copy" onClick={copyAll}>{copied ? `✓ ${t("coffre.copied")}` : t("coffre.copyAll")}</button>
               <button className="mini-btn copy" onClick={exportTxt}>{t("coffre.export")}</button>
-              <button className="mini-btn clear" onClick={clear}>{t("coffre.clear")}</button>
+              <button className="mini-btn clear" onClick={() => setConfirmClear(true)}>{t("coffre.clear")}</button>
             </div>
           </div>
 
@@ -59,6 +61,22 @@ export default function CoffrePage() {
           </ul>
         </>
       )}
+
+      <Modal
+        open={confirmClear}
+        onClose={() => setConfirmClear(false)}
+        title={t("coffre.confirmTitle")}
+        actions={
+          <>
+            <button className="mini-btn" onClick={() => setConfirmClear(false)}>{t("coffre.cancel")}</button>
+            <button className="summon-btn" onClick={() => { clear(); setConfirmClear(false); }}>
+              {t("coffre.confirmYes")}
+            </button>
+          </>
+        }
+      >
+        {t("coffre.confirmBody")}
+      </Modal>
     </div>
   );
 }
